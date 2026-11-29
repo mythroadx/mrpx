@@ -265,7 +265,11 @@ int startVmrp(const char *mrpFilename, const char *moduleName) {
             bridgeEndGuestStartup(false);
             return MR_FAILED;
         }
+#ifdef __EMSCRIPTEN__
+        printf("bridge_dsm_mr_start_dsm('%s','%s',NULL): 0x%X\n", filename, extName, ret);
+#else
         SDL_LogInfo(SDL_LOG_CATEGORY_APPLICATION, "VM started: package=%s module=%s", filename, extName);
+#endif
     } else {
         printf("bridge_dsm_init failed.\n");
         freeVmrp(uc);
